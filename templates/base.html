@@ -1,0 +1,45 @@
+{% load static %}
+<!doctype html>
+<html lang="fr" data-theme="light">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{% block title %}TechStore Maroc{% endblock %}</title>
+  <meta name="description" content="Boutique high-tech moderne au Maroc">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+<div class="topbar"><div class="container topbar-inner"><span><i class="bi bi-truck"></i> Livraison partout au Maroc</span><span><i class="bi bi-shield-check"></i> Garantie 12 mois</span><span><i class="bi bi-headset"></i> Support: 05 22 00 00 00</span></div></div>
+<header class="site-header">
+  <div class="container nav-wrap">
+    <a class="brand" href="{% url 'home' %}"><span class="brand-mark"><i class="bi bi-lightning-charge-fill"></i></span><span>Tech<span>Store</span></span></a>
+    <form class="header-search" action="{% url 'products' %}" method="get"><i class="bi bi-search"></i><input name="q" value="{{ request.GET.q }}" placeholder="Rechercher un produit, une marque..."><button>Rechercher</button></form>
+    <div class="nav-actions">
+      <button class="icon-btn" id="themeToggle" aria-label="Changer de thème"><i class="bi bi-moon-stars"></i></button>
+      <a class="icon-btn badge-wrap" href="{% url 'wishlist' %}" title="Favoris"><i class="bi bi-heart"></i>{% if wishlist_count %}<b>{{ wishlist_count }}</b>{% endif %}</a>
+      <a class="icon-btn badge-wrap" href="{% url 'cart_detail' %}" title="Panier"><i class="bi bi-bag"></i>{% if cart_count %}<b>{{ cart_count }}</b>{% endif %}</a>
+      <button class="menu-toggle" id="menuToggle"><i class="bi bi-list"></i></button>
+    </div>
+  </div>
+  <div class="container nav-bottom" id="navBottom">
+    <nav>
+      <a href="{% url 'home' %}">Accueil</a><a href="{% url 'products' %}">Tous les produits</a><a href="{% url 'about' %}">À propos</a><a href="{% url 'contact' %}">Contact</a>
+    </nav>
+    <div class="account-links">
+      {% if user.is_authenticated %}
+        {% if user.is_staff %}<a href="{% url 'dashboard' %}"><i class="bi bi-speedometer2"></i> Dashboard</a>{% endif %}
+        <a href="{% url 'my_orders' %}"><i class="bi bi-box-seam"></i> Mes commandes</a>
+        <form action="{% url 'logout' %}" method="post">{% csrf_token %}<button class="link-btn"><i class="bi bi-box-arrow-right"></i> Déconnexion</button></form>
+      {% else %}
+        <a href="{% url 'login' %}"><i class="bi bi-person"></i> Connexion</a><a href="{% url 'register' %}">Créer un compte</a>
+      {% endif %}
+    </div>
+  </div>
+</header>
+{% if messages %}<div class="toast-stack">{% for message in messages %}<div class="toast-msg {{ message.tags }}"><i class="bi bi-info-circle-fill"></i><span>{{ message }}</span><button onclick="this.parentElement.remove()">×</button></div>{% endfor %}</div>{% endif %}
+<main>{% block content %}{% endblock %}</main>
+<footer class="site-footer"><div class="container footer-grid"><div><a class="brand footer-brand" href="{% url 'home' %}"><span class="brand-mark"><i class="bi bi-lightning-charge-fill"></i></span><span>Tech<span>Store</span></span></a><p>Votre destination high-tech au Maroc. Produits fiables, prix compétitifs et service de qualité.</p></div><div><h4>Boutique</h4><a href="{% url 'products' %}">Produits</a><a href="{% url 'wishlist' %}">Favoris</a><a href="{% url 'cart_detail' %}">Panier</a></div><div><h4>Informations</h4><a href="{% url 'about' %}">À propos</a><a href="{% url 'contact' %}">Contact</a><a href="#">Livraison & retours</a></div><div><h4>Newsletter</h4><p>Recevez nos offres et nouveautés.</p><div class="newsletter"><input type="email" placeholder="Votre e-mail"><button><i class="bi bi-send"></i></button></div></div></div><div class="container footer-bottom"><span>© 2026 TechStore. Projet portfolio Django.</span><span>Paiement sécurisé · Livraison nationale</span></div></footer>
+<script src="{% static 'js/main.js' %}"></script>{% block scripts %}{% endblock %}
+</body></html>
