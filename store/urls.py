@@ -1,0 +1,38 @@
+from django.contrib.auth import views as auth_views
+from django.urls import path
+from . import views
+
+urlpatterns = [
+    path('', views.home, name='home'),
+    path('produits/', views.product_list, name='products'),
+    path('categorie/<slug:category_slug>/', views.product_list, name='products_by_category'),
+    path('produit/<slug:slug>/', views.product_detail, name='product_detail'),
+    path('panier/', views.cart_detail, name='cart_detail'),
+    path('panier/ajouter/<int:product_id>/', views.cart_add, name='cart_add'),
+    path('panier/modifier/<int:product_id>/', views.cart_update, name='cart_update'),
+    path('panier/supprimer/<int:product_id>/', views.cart_remove, name='cart_remove'),
+    path('favoris/', views.wishlist, name='wishlist'),
+    path('favoris/<int:product_id>/', views.wishlist_toggle, name='wishlist_toggle'),
+    path('inscription/', views.register, name='register'),
+    path('connexion/', auth_views.LoginView.as_view(template_name='registration/login.html'), name='login'),
+    path('deconnexion/', auth_views.LogoutView.as_view(), name='logout'),
+    path('commande/', views.checkout, name='checkout'),
+    path('commande/succes/<str:reference>/', views.order_success, name='order_success'),
+    path('mes-commandes/', views.my_orders, name='my_orders'),
+    path('mes-commandes/<str:reference>/', views.order_detail, name='order_detail'),
+    path('a-propos/', views.about, name='about'),
+    path('contact/', views.contact, name='contact'),
+    path('dashboard/', views.dashboard, name='dashboard'),
+    path('dashboard/produits/', views.dashboard_products, name='dashboard_products'),
+    path('dashboard/produits/ajouter/', views.dashboard_product_form, name='dashboard_product_add'),
+    path('dashboard/produits/<int:pk>/modifier/', views.dashboard_product_form, name='dashboard_product_edit'),
+    path('dashboard/produits/<int:pk>/supprimer/', views.dashboard_product_delete, name='dashboard_product_delete'),
+    path('dashboard/categories/', views.dashboard_categories, name='dashboard_categories'),
+    path('dashboard/categories/ajouter/', views.dashboard_category_form, name='dashboard_category_add'),
+    path('dashboard/categories/<int:pk>/modifier/', views.dashboard_category_form, name='dashboard_category_edit'),
+    path('dashboard/categories/<int:pk>/supprimer/', views.dashboard_category_delete, name='dashboard_category_delete'),
+    path('dashboard/commandes/', views.dashboard_orders, name='dashboard_orders'),
+    path('dashboard/commandes/<int:pk>/', views.dashboard_order_detail, name='dashboard_order_detail'),
+    path('dashboard/messages/', views.dashboard_messages, name='dashboard_messages'),
+    path('dashboard/messages/<int:pk>/', views.dashboard_message_detail, name='dashboard_message_detail'),
+]
